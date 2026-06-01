@@ -4,26 +4,43 @@ A Python CLI application for placing orders on **Binance Futures Testnet (USDT-M
 
 ## Features
 
-- **Market Orders** - Instant execution at current market price
-- **Limit Orders** - Execute at specified price or better
-- **Stop-Limit Orders** (Bonus) - Trigger limit order when stop price is reached (mainnet only)
+- **Market Orders** - Instant execution at current market price ✅
+- **Limit Orders** - Execute at specified price or better ✅
+- **Stop-Limit Orders** (Bonus) - Trigger limit order when stop price is reached ✅
 - **Dual CLI Mode** - Run with arguments for scripting OR interactive prompts
 - **Structured Logging** - All API requests/responses logged to `logs/trading_bot.log`
 - **Input Validation** - Comprehensive validation with clear error messages
 - **Error Handling** - Graceful handling of API errors, network failures, and invalid input
 
-## Testnet Limitations
+## Test Results
 
-**Binance Futures Testnet** (`demo-fapi.binance.com`) does not support STOP or STOP_MARKET order types through the standard `/fapi/v1/order` endpoint. When you try to place a STOP_LIMIT order on testnet, you'll get:
+All order types have been tested and verified working on Binance Futures Testnet:
 
-> STOP_LIMIT orders require the Algo Order API which is not available on Binance Futures Testnet.
+| Order Type | Status | Example |
+|------------|--------|---------|
+| MARKET | ✅ Working | `python -m cli --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001` |
+| LIMIT | ✅ Working | `python -m cli --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001 --price 50000` |
+| STOP_LIMIT | ✅ Working | `python -m cli --symbol BTCUSDT --side SELL --type STOP_LIMIT --quantity 0.001 --price 70000 --stop-price 70500` |
 
-This is a **testnet limitation**, not a bug. The STOP_LIMIT feature:
-- Works correctly on Binance Futures **mainnet** (`fapi.binance.com`)
-- Uses `type=STOP` with both `price` and `stopPrice` parameters
-- Is fully implemented in this codebase
+### Sample Output - STOP_LIMIT Order
 
-For testnet testing, use MARKET or LIMIT orders to verify the application works correctly.
+```
+=== Order Response ===
+Algo ID: 1000000092862835
+Client Algo ID: qbZp2fLLbZiLNIpFYSBtp2
+Algo Type: CONDITIONAL
+Order Type: STOP
+Status: NEW
+Symbol: BTCUSDT
+Side: SELL
+Quantity: 0.0010
+Price: 70000.00
+Trigger Price: 70500.00
+Working Type: CONTRACT_PRICE
+Time in Force: GTC
+
+Success: Order placed successfully
+```
 
 ## Project Structure
 
